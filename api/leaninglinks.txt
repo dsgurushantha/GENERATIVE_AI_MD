@@ -1,0 +1,31 @@
+# URLs/Endpoints
+# Ex:https://training.devlaunch.us   ----> Domain
+# /tim ----> Path/Endpoint
+# ?video=123 ----> Query Paramenter
+# https://training.devlaunch.us/tim?video=123
+# https://services.odata.org/V3/northwind/Northwind.svc/    ---- Base URI
+# https://services.odata.org/V3/Northwind/Northwind.svc/Employees?$filter=EmployeeID%20eq%201&$format=json
+# https://services.odata.org/V3/Northwind/Northwind.svc/Employees?$format=json
+# https://services.odata.org/V3/Northwind/Northwind.svc/$metadata
+
+
+# https://www.techwithtim.net  -> Domain
+# /courses/python -> Path/Endpoint
+# ?utm_source=youtube&page=2 --> Query Parameters
+
+# https://www.techwithtim.net/courses/python?utm_source=youtube&page=2 
+
+# https://www.techwithtim.net/tutorials
+
+# https://www.techwithtim.net/tutorials/python-programming/beginner-python-tutorials
+
+# https://www.techwithtim.net/tutorials/python-programming/beginner-python-tutorials/variables-data-types
+
+
+
+
+
+ 
+
+
+

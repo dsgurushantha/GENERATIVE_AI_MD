@@ -1,0 +1,36 @@
+[project]
+name = "guru-api-learning"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Gurushantha", email = "dsgurushantha@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.168.4",
+    "hana-ml>=2.31.26120804",
+    "hdbcli==2.30.32",
+    "ipykernel>=7.4.0",
+    "langchain-classic>=1.1.0",
+    "langchain-community==0.4.2",
+    "langchain-core==1.8.5",
+    "langchain-hana>=1.2.0",
+    "langchain-text-splitters>=1.2.0",
+    "mcp[cli]<=1.30",
+    "pymongo>=4.20.3",
+    "python-dotenv==1.2.4",
+    "requests>=2.34.2",
+    "sap-ai-sdk-base>=3.4.0",
+    "sap-ai-sdk-core>=3.5.0",
+    "sap-ai-sdk-gen>=7.6.0",
+    "streamlit==1.45.1",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+guru-api-learning = "guru_api_learning:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
