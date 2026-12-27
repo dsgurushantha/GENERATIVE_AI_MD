@@ -1,0 +1,34 @@
+#Docker comose version
+version: "3.8"
+
+services: # container is defined as services
+
+# mongo db container
+  mongo: #container_name
+    image: mongo # official image name
+    ports:
+      - 27017:27017 #host_port:container_port
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: qwerty
+    volumes:
+      # - host_dir:cont_dir
+      - /Users/I321724/docker_data:/data/db
+      
+
+  #mongo-express container
+  mogo-express: # Container name
+    image: mongo-express #official image name
+    ports:
+      - 8081:8081 #host_port:container_port
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: admin
+      ME_CONFIG_MONGODB_ADMINPASSWORD: qwerty
+      ME_CONFIG_MONGODB_URL: mongodb://admin:qwerty@mongo:27017/
+
+  app:
+    build: .
+    ports:
+      - 8000:8000
+    depends_on:
+      - mongo

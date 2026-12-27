@@ -5,9 +5,9 @@ Whenever we built an application it works perfectly in my laptop, but suddenly s
 
 Ex: Assume Docker is Lunchbox
 
-We will not pack only food,  we will pack everything needed to eat it.
+We will not pack only food, we will pack everything needed to eat it.
 
-Similarly Docker packs your application, required libraries  and dependencies and configurations into something called container.\
+Similarly Docker packs your application, required libraries and dependencies and configurations into something called container.\
 Now it has everything it needs to run. \
 If our application needs to be handle by thousands of users than we can create a multiple containers to handle and scale it accordingly
 
@@ -15,7 +15,7 @@ So Docker makes the complete bundle or pakage or contains which is having, app, 
 
 Docker containers are portable, lightweight, fast and pre packaged with all dependencies
 
-![](./docker.assets/image-2.png)Whether you run it on your computer, laptop or server or you 
+![](./docker.assets/image-2.png)Whether you run it on your computer, laptop or server or you
 
 Docker: DevOps Tool -&gt; Helps for Deployment
 
@@ -39,17 +39,17 @@ steps or lifecycle of docker
 
 using one image we can create multiple containers.
 
-![](./docker.assets/image.png)Docker commands
+![](./docker.assets/image.png)\### Docker commands
 
 docker pull hello-world:latest → docker pull &lt;image name&gt;:latest
 
-to make docker image to container → docker run &lt;image name&gt;
+to make docker image to docker container → docker run &lt;image name&gt;
 
 docker run -it → interactive mode
 
 exit : exit from the container
 
-docker stop &lt;container_id&gt;or&lt;name&gt; → it will stop the contaier 
+docker stop &lt;container_id&gt;or&lt;name&gt; → it will stop the contaier
 
 Hypervisor layer will be created and across operating system
 
@@ -81,7 +81,7 @@ FROM OS()
 
 WORKDIR
 
-COPY .(source)  .(destination)  → all your code will come and sit
+COPY .(source) .(destination) → all your code will come and sit
 
 RUN pip install -r requirements.txt
 
@@ -89,7 +89,7 @@ EXPOSE 8000 (port exposing)
 
 CMD\["python3" , "app.py\]
 
- Ex created:
+Ex created:
 
 FROM python:3.12-slim → Prebuilt operating system → base image
 
