@@ -40,5 +40,5 @@ def get_students():
         student["_id"]=str(student["_id"])
         students.append(student)
     return students
-
+# docker run -d -p 27017:27017 --name mongo_default mongo
 # uvicorn college:app --reload          

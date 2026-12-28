@@ -1,6 +1,16 @@
 # Docker Learning
 
-Docker: Ex If we are created an application in machine A(App +dependencies) which is running smoothly, now we will do a bundle of(app + dependencies) and will share with machine B and try to run the application without installing the dependecies individually irrespective of the operating system in Machine B.
+Docker is a DevOps tool
+
+Docker is a Opensource tool
+
+Advanrages: portable, lightweight, less consumption of CPU and memory, cost effective, free use.
+
+to avoid version incompatibility, Intersharable across DEV-TEST-PROD
+
+Why Docker came?
+
+Ex If we are created an application in machine A(App +dependencies) which is running smoothly, now we will do a bundle of(app + dependencies) and will share with machine B and try to run the application without installing the dependecies individually irrespective of the operating system in Machine B.
 
 So Docker is a standardized way to share our application with its dependencies, replicating entire local environment of our application across large team.
 
@@ -13,6 +23,19 @@ Docker image is a blue print and docker container is an object ( class - object)
 Docker container is a running instance where as Docker image is a static snapshot.
 
 Ex: our operating system is mac os, but I need to create an application using ubuntu but how this is possible because I have Macbook, but using Docker we can achieve this using completely isolation osuing Docker container. (docker run -it ubuntu, root node is created)
+
+Deploymenr means people can access our applicatrion from once place : cloud or server
+
+3 steps for deploying the application: Docker lifecycle
+
+1. Docker file
+2. Docker image
+3. Docker container
+
+To Develop any application we need these 2 components
+
+1. Code : Programming Language
+2. Libraries : Dependecies
 
 # Docker Commands
 
@@ -194,24 +217,6 @@ Steps:
 
 8. <http://127.0.0.1:8000/docs#/default/get_students_students_get_get>
 
-9. 
-
-\[
-
-   1. {
-      - <span style="color: rgb(79, 222, 229);">**"\_id"**</span>: <span style="color: rgb(1, 255, 112);">"6b31009260ec06a2f0d5d40a"</span>,
-      - <span style="color: rgb(79, 222, 229);">**"name"**</span>: <span style="color: rgb(1, 255, 112);">"guru"</span>
-
-      },
-   2. {
-      - <span style="color: rgb(79, 222, 229);">**"\_id"**</span>: <span style="color: rgb(1, 255, 112);">"6b31029172d53168d982f42b"</span>,
-      - <span style="color: rgb(79, 222, 229);">**"name"**</span>: <span style="color: rgb(1, 255, 112);">"RAM"</span>
-
-      }
-
-   
-\]
-
 UI login
 
 <http://localhost:8081/>
@@ -220,7 +225,7 @@ username:admin
 
 password:pass
 
-![](./docker_basics_to_adv.assets/image.png)\# Docker Compose
+![](./docker_basics_to_adv.assets/image.png)# Docker Compose
 
 Docker compose is a tool for defining and running multi container applications
 
@@ -267,7 +272,7 @@ before running docker compose we need to run the docker network commands
 
 ![](./docker_basics_to_adv.assets/image-2.png)![](./docker_basics_to_adv.assets/image-3.png)**Deleting container command : docker compose -f compose.yaml down**
 
-![](./docker_basics_to_adv.assets/image-4.png)# Dockerizing our Application
+![](./docker_basics_to_adv.assets/image-4.png)# Dockerizing our Application→Dockerfile Creation
 
 Dockerizing our APP:
 
@@ -281,13 +286,22 @@ Dockerfile: Blueprint which says how docker image and docker containers can be b
 
 Template for Dockerfile instructions
 
-- FROM → base image → node or python:3.12
-- WORKDIR → path where files are copied and executing the commands
-- COPY → host → image
-- RUN → Instructions to execute the command →we can have multiple RUN
+- FROM → base image → OS→ node or python:3.12
+- WORKDIR → Folder → path where files are copied and executing the commands
+- COPY → → copy code and dependencies → host → image
+- ENV → Environment
+- RUN → → Install all dependencies Instructions to execute the command →we can have multiple RUN
+- EXPOSE → Open the Port
 - CMD → but only one CMD
-- EXPOSE
-- ENV
+
+&lt;Dockerfile Template&gt; → Trying to mimic our applicaiton how it is running locally
+
+1. OS
+2. Folder
+3. Copying the code and dependencies
+4. Install all the dependecies
+5. Port Open :Trafiic open for application
+6. Run the application
 
 Example
 
@@ -325,11 +339,23 @@ After executing this file our applicaiton will convert into docker image and the
 
 Data persistance : docker volumes
 
-To create an docker image from the dockerfile we need to run the below command
+**To create an docker image from the dockerfile we need to run the below command**
 
 **Command : docker build -t testapp:1.0 .**
 
-# Docker Volumes
+Docker image is an complete application in compressed format or static snapshot which cannot be run independently → it has no life.
+
+**Convert this Docker image to Docker container → Docker run**
+
+**Docker container is having the life and the application will run in docker container**
+
+Docker hub: where all the docker images are available.→ all companies will create the docker image and push it similar to Github here it is Docker Hub
+
+Ex of Docker file creation
+
+FROM 
+
+# Docker Volumesv→ used for memory
 
 volumes are persistent data stores for containers.
 
@@ -355,7 +381,7 @@ ex: docker run -it -v /Users/I321724/docker_data:/test/data ubuntu
 
 **docker volume create &lt;VOL_NAME&gt;. → named volume/custom volume**
 
-**By default these volumes are created in** 
+**By default these volumes are created in**
 
 **windows: C:\\ProgramData\\docker\\volumes**
 
@@ -381,13 +407,13 @@ For Running container how we can attach the volumes
 
 **--volume**
 
-**ex: docker run --volume &lt;volume-name&gt;:&lt;mount-path&gt;** 
+**ex: docker run --volume &lt;volume-name&gt;:&lt;mount-path&gt;**
 
 **--mount**
 
 **Ex: docker run --mount type=volume, src=&lt;vol_name&gt;, dst=&lt;mount_path&gt;**
 
-**unused volumes can be deleted** 
+**unused volumes can be deleted**
 
 **docker volume prune**
 
@@ -403,6 +429,6 @@ By default the bridge type of driver is created, when the containers are created
 
 When multiple containers can interact in the same host then bridge driver is used.
 
-Host driver: No IP address, 
+Host driver: No IP address,
 
 NULL : completely isolate a container frm host and other containers.
