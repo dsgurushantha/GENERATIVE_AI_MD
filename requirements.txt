@@ -16,3 +16,5 @@ langchain-text-splitters
 langchain-community==0.4.2
 langchain-classic
 langchain-core==1.8.5
+google-genai
+pypdf

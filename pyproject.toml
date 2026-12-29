@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.14"
 dependencies = [
     "fastapi>=0.168.4",
+    "google-genai>=3.12.0",
     "hana-ml>=2.31.26120804",
     "hdbcli==2.30.32",
     "ipykernel>=7.4.0",
@@ -19,6 +20,7 @@ dependencies = [
     "langchain-text-splitters>=1.2.0",
     "mcp[cli]<=1.30",
     "pymongo>=4.20.3",
+    "pypdf>=7.4.2",
     "python-dotenv==1.2.4",
     "requests>=2.34.2",
     "sap-ai-sdk-base>=3.4.0",

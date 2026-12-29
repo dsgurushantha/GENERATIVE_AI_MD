@@ -1,0 +1,110 @@
+# GEN AI vs AI Agent vs Agentic AI
+
+Gen AI → Generative AI
+
+Gen AI is responsible to **generate** content to user.
+
+Ex: text, image, video, information
+
+AI Agent → Whenever **one Agent** is responsible to do a work. → for Particular task
+
+Ex: Agent which summerize the document for user.\
+In this user will not give any input to it, It automatically fetches the data from drive and summarize it an keep it ready for you
+
+Ex: smart financial agent
+
+Agentic AI → **Multiple agents** work together to accomplish a task or multiple tasks.
+
+The communication is established here.
+
+# RAG → Retrieval Augmented Generation
+
+It is part of GEN AI.
+
+I need to some input from huge database or excel but it is difficult me for to gothrough it completely and look it into it and answer for question for human it is little bit difficult, So user created the RAG system so it will go through it completely and it will fetch the answer from it only then it will give the proper answer and generate the right information from the Database or excel and generate the answer beautiful using the LLM→ Large Language Model
+
+### Why RAG came into Picture?
+
+RAG means ChatBot
+
+1. How the documents are stored in the database.
+2. how our chatbot will understand the questions from user and bring the data from the database and generate the answer properly
+
+Three process for RAG
+
+1. Ingestion → How will you store the document inside the database
+2. Retrieval → When a user asks a question how the right answer is picked from the db
+3. Generation → based on the Retrieved answers(context) how LLM generate the final answer for the user question
+
+### How to do Ingestion. → Data is king
+
+5 stages
+
+1. Data Fetch
+
+   Data is anywhere, we need to bring that remote data to our local system
+
+   - It is responsible to get the data from remote place, may be data is present in the website, pdf or anywhere, extract the data from data source.
+
+   - [loader.py](http://loader.py)
+
+     Loader file is responsible to extract the data from the datasource.
+
+     The pdf which is present in local, how would I extract the data from it
+
+2. Prepocessing → Data cleaning : remove unnecessary data → Data analysis is to be done.
+
+   - [preprocessing.py](http://preprocessing.py)
+
+     In Preprocessing we will make ensure that all unwanted data should be removed from our datasource.
+
+     Ex: page number, header, footer, title, blank space
+
+3. Chunking
+
+   If I give the whole data to the system, then it is very difficult to process it
+
+   ex: We cannot eat the complete Pizza as a whole, So we will slice it into multiple pieces and eat.
+
+   So we use the same logic for data also, we will split or divide or breadk down data into multiple chunks.
+
+   Based on the good chunking technique we will breakdown the data.
+
+   Chunking is the process of bresking down data into multiple small fragments which are called chunks
+
+   - [chunking.py](http://chunking.py)
+
+4. Embedding : Every chunks is converted into numerical value and this numerical value is called vectors or embeddings.
+
+   Embedding Models: will convert chunks into numerical values(ML Engineers)
+
+   The numerical value between each other is lesser than the relation ship between is closure and this will help for us in Retrieval part.
+
+   How Embedding model give numeric value to words
+
+   Earned leave → 1.2
+
+   Sick leave → 1.4
+
+   Bonus → 2.3
+
+   WFH → 3.2
+
+   <img src="./RAG_Learning.assets/image.png" width="640" />
+
+   ![](./RAG_Learning.assets/image-2.png)d1, d2, .. . . d100.→  are dimension
+
+   0.6, 0.9….. → are given by embedding model
+
+   We need embedding model
+
+   Why we need to conver chunk into numerical value?
+
+     
+
+   - [embedding.py](http://embedding.py)
+
+5. Store in Vector Databse
+
+   - [vectorstore.py](http://vectorstore.py)
+   - 
