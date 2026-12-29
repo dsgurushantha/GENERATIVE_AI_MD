@@ -36,7 +36,7 @@ Three process for RAG
 2. Retrieval → When a user asks a question how the right answer is picked from the db
 3. Generation → based on the Retrieved answers(context) how LLM generate the final answer for the user question
 
-### How to do Ingestion. → Data is king
+# How to do Ingestion. → Data is king
 
 5 stages
 
@@ -104,5 +104,35 @@ Three process for RAG
 
 5. Store in Vector Databse
 
+   to start a docker container of qdrant run the below command in powershell of windows
+
+   docker run -d --name qdrant -p 6333:6333 -p 6334:6334 -v qdrant_storage:/qdrant/storage qdrant/qdrant
+
+   Multiple specialized vector databases to store vector are there: qdrant, pinecone, faiss, chromadb
+
+   to access locally\
+   <http://localhost:6333/dashboard#/collections>
+
    - [vectorstore.py](http://vectorstore.py)
-   - 
+
+     whenever you are storing the data in db, you would store both vector as well as the subsequent chunk in the db and also metadata.
+
+768 vector_size means : the data is represented in 768 dimension
+
+# Retrieval
+
+User will ask the question how manu sick leaves can I take?
+
+user question is passed to Embedding moodel then we will get the Vectors/Embedding Value.
+
+Top k parameter: here we will get the 3 chunks of top 3 matching.
+
+Give me the 3 nearest vector to the given embedding value or vector from DB
+
+these 3 vectors are called the context and the question of embedded value is given to LLM.
+
+LLM will check the nearest answer from these 3 vectors and get the answer from these 3 chunks only.
+
+We need to use the same embedding model for Retrieval side also.
+
+ 

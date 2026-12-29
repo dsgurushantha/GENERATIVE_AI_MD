@@ -1,6 +1,6 @@
 import re
 
-def prepocess(text:str) -> str:
+def preprocess(text:str) -> str:
     """
     preprocessing means remove unnecessary whitespace using the regular expression
     """
