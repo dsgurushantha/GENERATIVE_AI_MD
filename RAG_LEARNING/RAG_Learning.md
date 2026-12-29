@@ -40,7 +40,7 @@ Three process for RAG
 
 5 stages
 
-1. Data Fetch
+1. **Data Fetch**
 
    Data is anywhere, we need to bring that remote data to our local system
 
@@ -52,7 +52,7 @@ Three process for RAG
 
      The pdf which is present in local, how would I extract the data from it
 
-2. Prepocessing → Data cleaning : remove unnecessary data → Data analysis is to be done.
+2. **Prepocessing** → Data cleaning : remove unnecessary data → Data analysis is to be done.
 
    - [preprocessing.py](http://preprocessing.py)
 
@@ -60,7 +60,7 @@ Three process for RAG
 
      Ex: page number, header, footer, title, blank space
 
-3. Chunking
+3. **Chunking**
 
    If I give the whole data to the system, then it is very difficult to process it
 
@@ -74,7 +74,7 @@ Three process for RAG
 
    - [chunking.py](http://chunking.py)
 
-4. Embedding : Every chunks is converted into numerical value and this numerical value is called vectors or embeddings.
+4. **Embedding** : Every chunks is converted into numerical value and this numerical value is called vectors or embeddings.
 
    Embedding Models: will convert chunks into numerical values(ML Engineers)
 
@@ -102,7 +102,7 @@ Three process for RAG
 
    - [embedding.py](http://embedding.py)
 
-5. Store in Vector Databse
+5. **Store in Vector Databse**
 
    to start a docker container of qdrant run the below command in powershell of windows
 
@@ -131,10 +131,31 @@ Give me the 3 nearest vector to the given embedding value or vector from DB
 
 these 3 vectors are called the context and the question of embedded value is given to LLM.
 
-LLM will check the nearest answer from these 3 vectors and get the answer from these 3 chunks only.
+LLM will check the nearest answer from these 3 vectors and get the answer from these 3 chunks only based on the cosine similarity is used to find the nearest vector inside the vector db.
 
 We need to use the same embedding model for Retrieval side also.
 
 Based on the System prompt we will ask LLM to give the answer based on the prompt
 
 Based on Embedded value it will fetch the nearest embedded value and context and generate the answer. It will figure out the similarity it will fetch, the factor is : embedded value
+
+# Advanced RAG concepts
+
+## Hybrid Search and Re-ranking
+
+**Hybrid Search**:→ used at the user level
+
+ Exact key word search, → AI match 
+
+Semantic search→ ML, LLM, DL, ML
+
+**Reranking** → The retreived chunks from the db is compared against the user query\
+Rerank scrore → cross encoder(re-ranker) → will give the rank to the chunks which is nearest to the question
+
+Chunk 2 → 1
+
+Chunk3 → 4
+
+chunk 3 → 2
+
+**Query rewrite**: User question is sent to small LLM and it will reframe in better way and pass to embedding model
