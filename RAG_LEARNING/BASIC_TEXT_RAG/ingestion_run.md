@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 | File | Purpose |
-| :--- | :--- |
+| --- | --- |
 | `ingestion.py` | Main script that runs all 5 steps |
 | `config.yaml` | Qdrant and Ollama settings (host, port, collection name, vector size, model names) |
 | `hr_policy_detailed_5_pages.pdf` | Input PDF file |
@@ -43,20 +43,25 @@ Make sure these are installed on your Windows machine before starting:
 Open **PowerShell** and run:
 
 - **First time only** (creates and starts the container with persistent storage):
+
   ```powershell
   docker run -d --name qdrant -p 6333:6333 -p 6334:6334 -v qdrant_storage:/qdrant/storage qdrant/qdrant
   ```
 
 - **Next times** (if the container already exists but is stopped):
+
   ```powershell
   docker start qdrant
   ```
 
 Verify Qdrant is running:
+
 ```powershell
 docker ps
 ```
+
 You should see `qdrant` listed with ports `6333` and `6334`. You can also open the dashboard in your browser:
+
 - http://localhost:6333/dashboard
 
 ---
@@ -64,13 +69,17 @@ You should see `qdrant` listed with ports `6333` and `6334`. You can also open t
 ## Step 2: Start Ollama (Embedding Server)
 
 In a **PowerShell** window, run:
+
 ```powershell
 ollama serve
 ```
+
 Wait until you see:
+
 ```text
 Listening on 127.0.0.1:11434
 ```
+
 > **Keep this terminal window open** while running ingestion. (Alternatively, launch the Ollama desktop app from the Start Menu.)
 
 ---
@@ -78,27 +87,34 @@ Listening on 127.0.0.1:11434
 ## Step 3: Download the Embedding Model
 
 Open a **new PowerShell window** and check which models are already installed:
+
 ```powershell
 ollama list
 ```
+
 If `nomic-embed-text` is **not** in the list, download it:
+
 ```powershell
 ollama pull nomic-embed-text
 ```
-*(This model name matches `ollama.embedding_model` in `config.yaml` and outputs 768-dimensional vectors, matching `qdrant.vector_size: 768`.)*
+
+*(This model name matches* `ollama.embedding_model` *in* `config.yaml` *and outputs 768-dimensional vectors, matching* `qdrant.vector_size: 768`*.)*
 
 ---
 
 ## Step 4: Set Up the Python Environment
 
 In PowerShell, go to the **project root** folder and sync dependencies using `uv`:
+
 ```powershell
 cd C:\Users\Gurushantha\Desktop\GENERATIVE_AI_MD
 uv sync
 ```
-> **Do not use `pip install` here.** This project uses `uv` (`pyproject.toml` + `uv.lock`), so `.venv` does not include `pip`.
+
+> **Do not use** `pip install` **here.** This project uses `uv` (`pyproject.toml` + `uv.lock`), so `.venv` does not include `pip`.
 
 If you ever need to add a missing package (for example `qdrant-client`), run:
+
 ```powershell
 uv add qdrant-client
 ```
@@ -108,31 +124,23 @@ uv add qdrant-client
 ## Step 5: Run the Ingestion Script
 
 Move into the `BASIC_TEXT_RAG` folder (important because `ingestion.py` loads `config.yaml` and the PDF from the current directory):
+
 ```powershell
 cd C:\Users\Gurushantha\Desktop\GENERATIVE_AI_MD\RAG_LEARNING\BASIC_TEXT_RAG
 ```
 
-Run the script with **`uv run`** (recommended — automatically uses the project's `.venv`):
+Run the script with `uv run` (recommended — automatically uses the project's `.venv`):
+
 ```powershell
-uv run python .\ingestion.py
+uv run python .\ingestion.py or uv run .\ingestion.py
 ```
 
 <details>
-<summary>Alternative: Activate <code>.venv</code> manually in PowerShell</summary>
+<summary>Alternative: Activate .venv manually in PowerShell</summary>
 
-On Windows PowerShell, use `Activate.ps1` (do **not** use `source .\.venv\bin\activate` — that is for Linux/macOS):
+On Windows PowerShell, use Activate.ps1 (do not use source .\.venv\bin\activate — that is for Linux/macOS):C:\Users\Gurushantha\Desktop\GENERATIVE_AI_MD\.venv\Scripts\Activate.ps1
+python .\ingestion.pyIf PowerShell blocks Activate.ps1, allow local scripts once:Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUserYou will know .venv is active when (.venv) appears at the start of the prompt.
 
-```powershell
-C:\Users\Gurushantha\Desktop\GENERATIVE_AI_MD\.venv\Scripts\Activate.ps1
-python .\ingestion.py
-```
-
-If PowerShell blocks `Activate.ps1`, allow local scripts once:
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-```
-
-You will know `.venv` is active when `(.venv)` appears at the start of the prompt.
 </details>
 
 ### Expected Output
@@ -150,6 +158,7 @@ Ingesting vectors...
 ```
 
 > **Notes:**
+>
 > - If `pypdf` prints `incorrect startxref pointer(1)` / `parsing for Object Streams`, that is just a harmless warning — the PDF is still read normally.
 > - If Ollama runs on CPU, Step 04 may take several seconds.
 
@@ -159,7 +168,7 @@ Ingesting vectors...
 
 1. Open http://localhost:6333/dashboard in your browser.
 2. Click **Collections** in the left menu.
-3. Click **`hr_policy_collection`**.
+3. Click `hr_policy_collection`.
 4. Confirm you see **13 points** (matching `Total chunks: 13`), each with a `text` payload and a `768`-dimension vector.
 
 ---
@@ -189,7 +198,7 @@ $env:QDRANT_PORT = "6333"
 uv run python .\ingestion.py
 ```
 
-> **Known typo in `ingestion.py` (line 42):** The host env var currently reads `QRANT_HOST` instead of `QDRANT_HOST`. Use `$env:QRANT_HOST` if overriding the host, or fix that typo to `QDRANT_HOST`.
+> **Known typo in** `ingestion.py` **(line 42):** The host env var currently reads `QRANT_HOST` instead of `QDRANT_HOST`. Use `$env:QRANT_HOST` if overriding the host, or fix that typo to `QDRANT_HOST`.
 
 > **Re-running ingestion:** `setup_collection` in `utils/vectorstore.py` uses `recreate_collection`, so running `ingestion.py` again **deletes and recreates** `hr_policy_collection` cleanly (no duplicate chunks).
 
@@ -209,7 +218,7 @@ Once everything is set up, you only need these 4 commands to re-run ingestion:
 ## Common Errors & Fixes
 
 | Error | Cause | Fix |
-| :--- | :--- | :--- |
+| --- | --- | --- |
 | `source : The term 'source' is not recognized` | Used Linux/macOS command on Windows PowerShell | Use `uv run python .\ingestion.py`, or activate with `.\.venv\Scripts\Activate.ps1` |
 | `ModuleNotFoundError: No module named 'qdrant_client'` | Using global Python instead of `.venv`, or package not installed | Run `uv add qdrant-client` (if missing) and always execute with `uv run python .\ingestion.py` |
 | `ConnectionRefusedError` on port `11434` | Ollama server is not running | Start `ollama serve` in another PowerShell window (Step 2) |
@@ -224,6 +233,7 @@ Once everything is set up, you only need these 4 commands to re-run ingestion:
 ## Stopping Services When Done
 
 - **Stop Qdrant:**
+
   ```powershell
   docker stop qdrant
   ```

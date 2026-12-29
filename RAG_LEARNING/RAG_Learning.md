@@ -135,4 +135,6 @@ LLM will check the nearest answer from these 3 vectors and get the answer from t
 
 We need to use the same embedding model for Retrieval side also.
 
- 
+Based on the System prompt we will ask LLM to give the answer based on the prompt
+
+Based on Embedded value it will fetch the nearest embedded value and context and generate the answer. It will figure out the similarity it will fetch, the factor is : embedded value
