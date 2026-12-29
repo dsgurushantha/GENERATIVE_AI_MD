@@ -90,17 +90,15 @@ Three process for RAG
 
    WFH → 3.2
 
-   <img src="./RAG_Learning.assets/image.png" width="640" />
-
-   ![](./RAG_Learning.assets/image-2.png)d1, d2, .. . . d100.→  are dimension
+   <img src="./RAG_Learning.assets/image.png" width="640" />![](./RAG_Learning.assets/image-2.png)d1, d2, .. . . d100.→ are dimension
 
    0.6, 0.9….. → are given by embedding model
 
    We need embedding model
 
-   Why we need to conver chunk into numerical value?
+   ollama run nomic-embed-text:latest → install this in ollama
 
-     
+   Why we need to conver chunk into numerical value?
 
    - [embedding.py](http://embedding.py)
 
