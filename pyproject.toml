@@ -19,6 +19,7 @@ dependencies = [
     "langchain-hana>=1.2.0",
     "langchain-text-splitters>=1.2.0",
     "mcp[cli]<=1.30",
+    "psycopg2-binary>=2.9.13",
     "pymongo>=4.20.3",
     "pypdf>=7.4.2",
     "python-dotenv==1.2.4",

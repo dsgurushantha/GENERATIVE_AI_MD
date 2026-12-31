@@ -1,0 +1,25 @@
+# Application run
+# Entry point
+from agent import ask_agent
+
+from memory import initialize_database
+
+initialize_database()
+
+
+USER_ID = "student_001"
+
+
+print("Gemini Agent")
+print("Type 'exit' to stop.")
+
+
+while True:
+    user_input=input("\n you:")
+
+    if user_input.lower() == "exit":
+        break
+    response=ask_agent(USER_ID, user_input)
+
+    print("\n Agent:", response)
+

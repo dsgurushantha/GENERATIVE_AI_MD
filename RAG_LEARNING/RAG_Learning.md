@@ -145,7 +145,7 @@ Based on Embedded value it will fetch the nearest embedded value and context and
 
 **Hybrid Search**:→ used at the user level
 
- Exact key word search, → AI match 
+Exact key word search, → AI match
 
 Semantic search→ ML, LLM, DL, ML
 
@@ -159,3 +159,109 @@ Chunk3 → 4
 chunk 3 → 2
 
 **Query rewrite**: User question is sent to small LLM and it will reframe in better way and pass to embedding model
+
+# Limitations of RAG
+
+1. Bad Retrieval → Bad Answer
+2. RAG will not 100 % resolve the Hallucination, RAG still can Hallicinate.
+3. RAG will answer in different way, or RAG based on the parameter it will result the different answer
+4. Chunking can destroy the context
+5. Too much context can confuse the LLM
+6. RAG has Latency (Response time or delay or answer will come very slow)
+7. RAG can be expensive
+   - Embedding Model
+   - Re-ranker
+   - LLM model
+   - Database → Vector database (in cloud, or on premise)
+
+# RAG Evaluation
+
+# 1. Retrieval Evaluation Technique
+
+- Are we able to find the right information while Retrieving, is the right chunks are getting ?
+
+Example:
+
+Question: Employees may carry forward max of 10 unused days
+
+```
+                      TOP 5 Chunks
+```
+
+1. Employee Health Insurance
+
+2. Anual Leave Entitlement
+
+3. Work from Home policy
+
+4. Leave carry-forward policy
+
+5. Employee Bonus policy
+
+   Right answer : 4. Leave carry-forward policy
+
+Did the correct chunk appeared in the Retrieved results? → After extracting the data based on the question
+
+To Evaluate this we use parameter or metrix is : Recall@k
+
+- If the correct chunk appears in Top5 chunks then → Recall@5 = 1
+- If the correct chunk does not appears in Top5 chunks then → Recall@5 = 0
+
+# 2. Context Evaluation
+
+Did the answer use the retrieved information
+
+LLM is building the answer from our chunks or not.
+
+Parameters
+
+1. Grounded →
+2. Not Grounded
+
+chunk → "Employees may carry forward max of 10 unused days "
+
+LLM answer → "Employees can carry forward up to 10 days, provided they have completed 6 months of employment"
+
+Here the LLM answer is not correct → NOT GROUNDED.
+
+If LLM gives the answer from context → Grounded
+
+If LLM adds extra answer other than context → Not Grounded
+
+# 3. Answer Evaluation
+
+→ Did we actually answer the users question correctly.
+
+Ex: Question: How many annual leave days can I carry forward.
+
+Context: Employees may carry forward a maximum of 10 unused days
+
+LLM Answer: Employees receive 24 days of annual leave every year
+
+Here the answer is different for the question. It will be evaluating from Answer Evaluation Technique.
+
+Extra
+
+self: is a simple placeholder that lets an object refers to itself
+
+When you build blue print (class) for multiple objects, self ensures each object remembers its own unique data instead of mixing up.
+
+# Vectorless Database : Vectorless RAG
+
+It will not do any embedding, vector search, cosine similarity
+
+- There is no vector DB present in the process
+
+- Means there is another data base is there in process
+
+  Exact keyword search
+
+- Vectorless RAG uses SQL Databse for Retrieval process and storing of data.
+
+- When we have structured data and the data is stored in table then we need to use : Vectorless RAG
+
+When to use Vector RAG?
+
+- when we have unstructred data.
+- vector power: corelation between chunks, similarity check, cosine similarity, Semantic search
+- It is imp
